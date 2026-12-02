@@ -37,10 +37,10 @@ defmodule HyftarAoc.Solutions.Y26.Day01Test do
     76
     """
 
-    assert 186276 == solve(input, :part_one)
+    assert 186_276 == solve(input, :part_one)
   end
 
-  @part_one_solution 100387260
+  @part_one_solution 100_387_260
 
   test "part one solution" do
     assert {:ok, @part_one_solution} == AoC.run(2026, 1, :part_one)
@@ -71,12 +71,12 @@ defmodule HyftarAoc.Solutions.Y26.Day01Test do
     76
     """
 
-    assert 193050 == solve(input, :part_two)
+    assert 193_050 == solve(input, :part_two)
   end
 
-  # @part_two_solution CHANGE_ME
-  #
-  # test "part two solution" do
-  #   assert {:ok, @part_two_solution} == AoC.run(2026, 1, :part_two)
-  # end
+  @part_two_solution 259561484
+
+  test "part two solution" do
+    assert {:ok, @part_two_solution} == AoC.run(2026, 1, :part_two)
+  end
 end
