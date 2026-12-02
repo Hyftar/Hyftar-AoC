@@ -74,7 +74,7 @@ defmodule HyftarAoc.Solutions.Y26.Day01Test do
     assert 193_050 == solve(input, :part_two)
   end
 
-  @part_two_solution 259561484
+  @part_two_solution 259_561_484
 
   test "part two solution" do
     assert {:ok, @part_two_solution} == AoC.run(2026, 1, :part_two)

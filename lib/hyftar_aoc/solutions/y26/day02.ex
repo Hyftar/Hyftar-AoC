@@ -42,7 +42,6 @@ defmodule HyftarAoc.Solutions.Y26.Day02 do
     |> then(fn {_, total} -> total end)
   end
 
-
   # ["r", "o", "y", "g", "b", "v"]
   def order("r"), do: 1
   def order("v"), do: 2
