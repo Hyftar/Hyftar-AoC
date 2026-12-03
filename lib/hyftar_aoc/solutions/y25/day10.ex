@@ -114,7 +114,9 @@ defmodule HyftarAoc.Solutions.Y25.Day10 do
 
     File.write!(tmp_file, lp_content)
 
-    {output, 0} = System.cmd("/opt/homebrew/bin/highs", [tmp_file], stderr_to_stdout: true)
+    highs = System.find_executable("highs") || raise "`highs` executable not found in PATH"
+
+    {output, 0} = System.cmd(highs, [tmp_file], stderr_to_stdout: true)
 
     File.rm(tmp_file)
 

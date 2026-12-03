@@ -38,8 +38,11 @@
               beamPkgs.erlang
               elixir
               beamPkgs.expert
+
+              # MILP solver
+              pkgs.highs
             ]
-            ++ pkgs.lib.optionals pkgs.stdenv.isLinux [ pkgs.inotify-tools ];
+            ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.inotify-tools ];
 
             shellHook = ''
               # Keep Mix and Hex state local to the project
