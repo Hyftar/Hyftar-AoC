@@ -26,3 +26,9 @@ hyftar_aoc-*.tar
 !/tmp/.keep
 
 .elixir_ls
+
+# Nix / direnv
+/.direnv/
+/.nix-mix/
+/.nix-hex/
+result
