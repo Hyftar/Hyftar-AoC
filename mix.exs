@@ -19,6 +19,10 @@ defmodule HyftarAoc.MixProject do
     ]
   end
 
+  def cli do
+    [preferred_envs: ["aoc.test": :test]]
+  end
+
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
