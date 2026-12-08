@@ -26,27 +26,15 @@ defmodule HyftarAoc.Solutions.Y26.Day06Test do
     assert 6 == solve(input, :part_one)
   end
 
-  # @part_one_solution CHANGE_ME
-  #
-  # test "part one solution" do
-  #   assert {:ok, @part_one_solution} == AoC.run(2026, 6, :part_one)
-  # end
+  @part_one_solution 513
 
-  # test "part two example" do
-  #   input = ~S"""
-  #   This is an
-  #   example input.
-  #   replace with
-  #   an example from
-  #   the AoC website.
-  #   """
-  #
-  #   assert CHANGE_ME == solve(input, :part_two)
-  # end
+  test "part one solution" do
+    assert {:ok, @part_one_solution} == AoC.run(2026, 6, :part_one)
+  end
 
-  # @part_two_solution CHANGE_ME
-  #
-  # test "part two solution" do
-  #   assert {:ok, @part_two_solution} == AoC.run(2026, 6, :part_two)
-  # end
+  @part_two_solution "45,36"
+
+  test "part two solution" do
+    assert {:ok, @part_two_solution} == AoC.run(2026, 6, :part_two)
+  end
 end

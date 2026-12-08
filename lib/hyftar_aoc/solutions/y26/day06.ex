@@ -33,12 +33,12 @@ defmodule HyftarAoc.Solutions.Y26.Day06 do
     )
   end
 
-  def part_one(problem) do
-    problem
+  def part_one(map) do
+    map
     |> Map.keys()
-    |> Enum.filter(fn key -> type(problem, key) == :corner end)
+    |> Enum.filter(fn key -> type(map, key) == :corner end)
     |> Enum.map(fn corner ->
-      find_distances(problem, [corner], MapSet.new(), %{})
+      find_distances(map, corner)
     end)
     |> then(fn [head | tail] ->
       head
@@ -52,11 +52,47 @@ defmodule HyftarAoc.Solutions.Y26.Day06 do
     |> then(&Kernel.elem(&1, 0))
   end
 
-  # def part_two(problem) do
-  #   problem
-  # end
+  def part_two(map) do
+    [origin | _] =
+      map
+      |> Map.keys()
+      |> Enum.filter(fn key -> type(map, key) === :corner end)
 
-  def find_distances(map, queue, seen, distances, steps \\ 0)
+    origin_distances = find_distances(map, origin)
+
+    {adjacent, side_length} =
+      origin_distances
+      |> Enum.filter(fn {key, _value} -> type(map, key) === :corner and key !== origin end)
+      |> Enum.min_by(fn {_key, value} -> value end)
+
+    adjacent_distances = find_distances(map, adjacent)
+
+    tentative_map =
+      Map.new(map, fn {k, _} ->
+        {k, locate(k, origin_distances, adjacent_distances, side_length)}
+      end)
+
+    {max_row, max_col} = tentative_map |> Map.values() |> Enum.max()
+
+    orientations(max_row, max_col)
+    |> Enum.find_value(fn orientation ->
+      oriented = apply_transform(tentative_map, orientation)
+
+      case verify(oriented) do
+        nil ->
+          nil
+
+        {dr, dc} ->
+          oriented
+          |> Map.get(2026)
+          |> then(fn {r, c} -> "#{r + dr},#{c + dc}" end)
+      end
+    end)
+  end
+
+  def find_distances(map, origin) when is_integer(origin),
+    do: find_distances(map, [origin], MapSet.new([origin]), %{origin => 0}, 1)
+
   def find_distances(_map, [], _seen, distances, _steps), do: distances
 
   def find_distances(map, queue, seen, distances, steps) do
@@ -103,5 +139,58 @@ defmodule HyftarAoc.Solutions.Y26.Day06 do
       3 -> :edge
       2 -> :corner
     end
+  end
+
+  def locate(key, origin_distances, adjacent_distances, side_length) do
+    origin_distance = Map.get(origin_distances, key)
+    adjacent_distance = Map.get(adjacent_distances, key)
+
+    {
+      Kernel.div(origin_distance + adjacent_distance - side_length, 2),
+      Kernel.div(origin_distance - adjacent_distance + side_length, 2)
+    }
+  end
+
+  @known_points [
+    {1, {47, 30}},
+    {2, {29, 59}},
+    {3, {56, 35}}
+  ]
+
+  def verify(map) do
+    @known_points
+    |> Enum.map(fn {k, {x, y}} ->
+      {r, c} = Map.get(map, k)
+      {x - r, y - c}
+    end)
+    |> Enum.uniq()
+    |> case do
+      [offset] -> offset
+      _ -> nil
+    end
+  end
+
+  def transpose({row, col}), do: {col, row}
+  def flip_rows({row, col}, max_row), do: {max_row - row, col}
+  def flip_cols({row, col}, max_col), do: {row, max_col - col}
+
+  def orientations(max_row, max_col) do
+    fr = &flip_rows(&1, max_row)
+    fc = &flip_cols(&1, max_col)
+
+    [
+      &Function.identity/1,
+      fr,
+      fc,
+      fn pos -> pos |> fr.() |> fc.() end,
+      &transpose/1,
+      fn pos -> pos |> fr.() |> transpose() end,
+      fn pos -> pos |> fc.() |> transpose() end,
+      fn pos -> pos |> fr.() |> fc.() |> transpose() end
+    ]
+  end
+
+  def apply_transform(map, transform) do
+    Enum.reduce(map, %{}, fn {k, v}, new_map -> Map.put(new_map, k, transform.(v)) end)
   end
 end
