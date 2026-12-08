@@ -33,21 +33,21 @@ defmodule HyftarAoc.Solutions.Y26.Day07Test do
     assert {:ok, @part_one_solution} == AoC.run(2026, 7, :part_one)
   end
 
-  # test "part two example" do
-  #   input = ~S"""
-  #   This is an
-  #   example input.
-  #   replace with
-  #   an example from
-  #   the AoC website.
-  #   """
-  #
-  #   assert CHANGE_ME == solve(input, :part_two)
-  # end
+  test "part two example" do
+    input = ~S"""
+    A is at 0,0
+    D is at 2,0
+    A is between B and C
+    D is between B and X
+    C is between D and X
+    """
 
-  # @part_two_solution CHANGE_ME
-  #
-  # test "part two solution" do
-  #   assert {:ok, @part_two_solution} == AoC.run(2026, 7, :part_two)
-  # end
+    assert "10,0" == solve(input, :part_two)
+  end
+
+  @part_two_solution "14955,13453"
+
+  test "part two solution" do
+    assert {:ok, @part_two_solution} == AoC.run(2026, 7, :part_two)
+  end
 end
