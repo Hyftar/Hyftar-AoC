@@ -37,15 +37,14 @@ defmodule HyftarAoc.Solutions.Y26.Day08 do
 
   def reverse_generate_password(seed, start, length) do
     Range.new(0, length - 1)
-    |> Enum.map(
-      fn idx ->
-        char_at(seed, String.length(seed), start + idx - 1)
-      end
-    )
+    |> Enum.map(fn idx ->
+      char_at(seed, String.length(seed), start + idx - 1)
+    end)
     |> Enum.join()
   end
 
   def char_at(seed, seed_length, index) when index < seed_length, do: String.at(seed, index)
+
   def char_at(seed, seed_length, index) do
     step_index = step_index(seed_length, index)
     chunk_position = chunk_position(seed_length, step_index, index)
@@ -55,7 +54,7 @@ defmodule HyftarAoc.Solutions.Y26.Day08 do
   end
 
   def step_index(seed_length, char_index) do
-    Kernel.div(1 + Math.isqrt(8*(char_index - seed_length) + 1), 2)
+    Kernel.div(1 + Math.isqrt(8 * (char_index - seed_length) + 1), 2)
   end
 
   def chunk_position(seed_length, step_index, char_index) do
