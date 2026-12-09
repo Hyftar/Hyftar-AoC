@@ -28,21 +28,19 @@ defmodule HyftarAoc.Solutions.Y26.Day08Test do
     assert {:ok, @part_one_solution} == AoC.run(2026, 8, :part_one)
   end
 
-  # test "part two example" do
-  #   input = ~S"""
-  #   This is an
-  #   example input.
-  #   replace with
-  #   an example from
-  #   the AoC website.
-  #   """
-  #
-  #   assert CHANGE_ME == solve(input, :part_two)
-  # end
+  test "part two example" do
+    input = ~S"""
+    Seed: abcde
+    Password start: 60
+    Password length: 8
+    """
 
-  # @part_two_solution CHANGE_ME
-  #
-  # test "part two solution" do
-  #   assert {:ok, @part_two_solution} == AoC.run(2026, 8, :part_two)
-  # end
+    assert "edebcaac" == solve(input, :part_two)
+  end
+
+  @part_two_solution "kpsctvwsckbtvwps"
+
+  test "part two solution" do
+    assert {:ok, @part_two_solution} == AoC.run(2026, 8, :part_two)
+  end
 end
