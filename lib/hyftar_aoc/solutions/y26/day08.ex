@@ -14,9 +14,10 @@ defmodule HyftarAoc.Solutions.Y26.Day08 do
   end
 
   def part_one({seed, pswd_start, pswd_length}) do
-    generate_password(seed, pswd_start, pswd_length)
+    reverse_generate_password(seed, pswd_start, pswd_length)
   end
 
+  # Naive implementation
   def generate_password(seed, pswd_start, pswd_length, step \\ 1) do
     if long_enough?(seed, pswd_start, pswd_length) do
       String.slice(seed, pswd_start - 1, pswd_length)
