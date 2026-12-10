@@ -50,21 +50,41 @@ defmodule HyftarAoc.Solutions.Y26.Day10Test do
     assert {:ok, @part_one_solution} == AoC.run(2026, 10, :part_one)
   end
 
-  # test "part two example" do
-  #   input = ~S"""
-  #   This is an
-  #   example input.
-  #   replace with
-  #   an example from
-  #   the AoC website.
-  #   """
-  #
-  #   assert CHANGE_ME == solve(input, :part_two)
-  # end
+  test "part two example" do
+    input = ~S"""
+    ###################
+    #@#...#@....#@....#
+    #.#.#.#.###.#.#####
+    #...#.#.#.#.#.#...#
+    #.#####.#.#.#.#.#.#
+    #....S#...#S#...#S#
+    ###################
 
-  # @part_two_solution CHANGE_ME
-  #
-  # test "part two solution" do
-  #   assert {:ok, @part_two_solution} == AoC.run(2026, 10, :part_two)
-  # end
+    #########################
+    #@..#.#@....#@..#.#@....#
+    #.###.#.#####.#.#.#####.#
+    #.....#.#...#.#.#.#.#...#
+    #####.#.#.###.###.#.#.###
+    #....S#....S#....S#....S#
+    #########################
+
+    #########################
+    #@..#...#@....#.#@......#
+    #.#.#.#.#.#####.#.#.#####
+    #.#...#.#.#.....#.#.....#
+    #.#######.#.###.#.#####.#
+    #...#...#.#...#.#.#...#.#
+    #.#.#.###.###.#.#.###.#.#
+    #.#....S#.....#S#...#..S#
+    #########################
+    """
+
+    assert 11424 == solve(input, :part_two)
+  end
+
+  @part_two_solution 946_033_200
+
+  test "part two solution" do
+    assert {:ok, @part_two_solution} == AoC.run(2026, 10, :part_two)
+  end
 end
