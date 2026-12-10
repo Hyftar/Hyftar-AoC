@@ -20,7 +20,7 @@ defmodule HyftarAoc.Solutions.Y26.Day09Test do
 
   @all_shapes ["|", "-", "F", "7", "L", "J"]
 
-  defp domains(input) do
+  defp candidates(input) do
     input
     |> parse(:part_two)
     |> Enum.reject(fn {_pos, char} -> char == "#" end)
@@ -31,13 +31,13 @@ defmodule HyftarAoc.Solutions.Y26.Day09Test do
   end
 
   defp propagated(input) do
-    domains = domains(input)
-    {:ok, domains} = Solution.propagate(domains, Map.keys(domains))
-    domains
+    candidates = candidates(input)
+    {:ok, candidates} = Solution.propagate(candidates, Map.keys(candidates))
+    candidates
   end
 
-  defp board(domains) do
-    domains
+  defp board(candidates) do
+    candidates
     |> Map.new(fn {pos, [shape]} -> {pos, shape} end)
     |> print()
   end
@@ -170,34 +170,34 @@ defmodule HyftarAoc.Solutions.Y26.Day09Test do
     end
 
     test "supported?/3: a shape that links back to a pipe opening toward it is supported",
-         %{next_to_pipe: domains} do
-      assert Solution.supported?(domains, {1, 0}, "7")
-      assert Solution.supported?(domains, {0, 1}, "L")
+         %{next_to_pipe: candidates} do
+      assert Solution.supported?(candidates, {1, 0}, "7")
+      assert Solution.supported?(candidates, {0, 1}, "L")
     end
 
     test "supported?/3: a shape that ignores a pipe opening toward it is not supported",
-         %{next_to_pipe: domains} do
-      refute Solution.supported?(domains, {0, 1}, "-")
+         %{next_to_pipe: candidates} do
+      refute Solution.supported?(candidates, {0, 1}, "-")
     end
 
     test "supported?/3: a shape that opens off the board is not supported",
-         %{next_to_pipe: domains} do
-      refute Solution.supported?(domains, {1, 0}, "-")
-      refute Solution.supported?(domains, {1, 0}, "|")
+         %{next_to_pipe: candidates} do
+      refute Solution.supported?(candidates, {1, 0}, "-")
+      refute Solution.supported?(candidates, {1, 0}, "|")
     end
 
     test "supported?/3: a shape that opens into a wall is not supported" do
-      domains =
-        domains(~S"""
+      candidates =
+        candidates(~S"""
         F.
         #.
         """)
 
-      refute Solution.supported?(domains, {0, 0}, "F")
+      refute Solution.supported?(candidates, {0, 0}, "F")
     end
 
     test "propagate/2: cells with a single possible shape are filled in" do
-      domains =
+      candidates =
         propagated(~S"""
         ..
         ..
@@ -206,11 +206,11 @@ defmodule HyftarAoc.Solutions.Y26.Day09Test do
       assert ~S"""
              F7
              LJ
-             """ == board(domains)
+             """ == board(candidates)
     end
 
     test "propagate/2: a forced cell narrows down its neighbours in turn" do
-      domains =
+      candidates =
         propagated(~S"""
         ...
         ...
@@ -219,86 +219,86 @@ defmodule HyftarAoc.Solutions.Y26.Day09Test do
       assert ~S"""
              F-7
              L-J
-             """ == board(domains)
+             """ == board(candidates)
     end
 
     test "propagate/2: cells with several options left keep all of them",
-         %{four_by_four: domains} do
-      assert ["F"] == domains[{0, 0}]
-      assert ["-", "7"] == domains[{1, 0}]
-      assert @all_shapes == domains[{1, 1}]
+         %{four_by_four: candidates} do
+      assert ["F"] == candidates[{0, 0}]
+      assert ["-", "7"] == candidates[{1, 0}]
+      assert @all_shapes == candidates[{1, 1}]
     end
 
     test "propagate/2: a cell left with no possible shape fails the board" do
-      domains =
-        domains(~S"""
+      candidates =
+        candidates(~S"""
         F#
         ..
         """)
 
-      assert :error == Solution.propagate(domains, Map.keys(domains))
+      assert :error == Solution.propagate(candidates, Map.keys(candidates))
     end
 
     test "trace_pipe/5: a closed loop is reported as closed with its size" do
-      domains =
-        domains(~S"""
+      candidates =
+        candidates(~S"""
         F7
         LJ
         """)
 
       assert {_seen, 4, true} =
-               Solution.trace_pipe([{0, 0}], domains, MapSet.new([{0, 0}]), 1, true)
+               Solution.trace_pipe([{0, 0}], candidates, MapSet.new([{0, 0}]), 1, true)
     end
 
     test "trace_pipe/5: a pipe with a loose end is reported as open" do
-      domains =
-        domains(~S"""
+      candidates =
+        candidates(~S"""
         F-..
         ....
         """)
 
       assert {_seen, 2, false} =
-               Solution.trace_pipe([{0, 0}], domains, MapSet.new([{0, 0}]), 1, true)
+               Solution.trace_pipe([{0, 0}], candidates, MapSet.new([{0, 0}]), 1, true)
     end
 
     test "check_loops/2: a loop covering the whole board is accepted" do
-      domains =
-        domains(~S"""
+      candidates =
+        candidates(~S"""
         F7
         LJ
         """)
 
-      assert :ok == Solution.check_loops(domains, Map.keys(domains))
+      assert :ok == Solution.check_loops(candidates, Map.keys(candidates))
     end
 
     test "check_loops/2: a pipe that isn't closed yet is accepted" do
-      domains =
-        domains(~S"""
+      candidates =
+        candidates(~S"""
         F-..
         ....
         """)
 
-      assert :ok == Solution.check_loops(domains, Map.keys(domains))
+      assert :ok == Solution.check_loops(candidates, Map.keys(candidates))
     end
 
     test "check_loops/2: a closed loop that leaves cells out is rejected" do
-      domains =
-        domains(~S"""
+      candidates =
+        candidates(~S"""
         F7..
         LJ..
         """)
 
-      assert :error == Solution.check_loops(domains, Map.keys(domains))
+      assert :error == Solution.check_loops(candidates, Map.keys(candidates))
     end
 
     test "check_loops/2: only the pipes going through the given cells are checked" do
-      domains =
-        domains(~S"""
+      candidates =
+        candidates(~S"""
         F7..
         LJ..
         """)
 
-      assert :ok == Solution.check_loops(domains, [{2, 0}, {3, 1}])
+      assert :ok == Solution.check_loops(candidates, [{2, 0}, {3, 1}])
     end
 
     test "undecided_regions/1: cells split by walls or decided pipes form separate regions" do
@@ -307,7 +307,7 @@ defmodule HyftarAoc.Solutions.Y26.Day09Test do
         .#.
         .#.
         """
-        |> domains()
+        |> candidates()
         |> Solution.undecided_regions()
         |> Enum.map(&Enum.sort/1)
         |> Enum.sort()
@@ -316,16 +316,16 @@ defmodule HyftarAoc.Solutions.Y26.Day09Test do
     end
 
     test "undecided_regions/1: a fully decided board has no regions" do
-      domains =
-        domains(~S"""
+      candidates =
+        candidates(~S"""
         F7
         LJ
         """)
 
-      assert [] == Solution.undecided_regions(domains)
+      assert [] == Solution.undecided_regions(candidates)
     end
 
-    test "region_solutions/2: each fill is found by guessing and backtracking",
+    test "region_fills/2: each fill is found by guessing and backtracking",
          %{four_by_four_fills: boards} do
       expected = [
         ~S"""
@@ -369,7 +369,7 @@ defmodule HyftarAoc.Solutions.Y26.Day09Test do
       assert Enum.sort(expected) == Enum.sort(boards)
     end
 
-    test "region_solutions/2: fills that close a smaller loop are left out",
+    test "region_fills/2: fills that close a smaller loop are left out",
          %{four_by_four_fills: boards} do
       refute ~S"""
              F7F7
@@ -387,9 +387,9 @@ defmodule HyftarAoc.Solutions.Y26.Day09Test do
     end
 
     test "solve_regions/2: the board ends up fully decided with a single loop",
-         %{four_by_four: domains} do
+         %{four_by_four: candidates} do
       assert {:ok, solved} =
-               Solution.solve_regions(domains, Solution.undecided_regions(domains))
+               Solution.solve_regions(candidates, Solution.undecided_regions(candidates))
 
       assert Enum.all?(solved, fn {_pos, shapes} -> length(shapes) == 1 end)
       assert :ok == Solution.check_loops(solved, Map.keys(solved))
@@ -404,7 +404,7 @@ defmodule HyftarAoc.Solutions.Y26.Day09Test do
   defp shape_next_to_a_pipe(_context) do
     %{
       next_to_pipe:
-        domains(~S"""
+        candidates(~S"""
         F.
         ..
         """)
@@ -412,7 +412,7 @@ defmodule HyftarAoc.Solutions.Y26.Day09Test do
   end
 
   defp fills_of_a_four_by_four_board(_context) do
-    domains =
+    candidates =
       propagated(~S"""
       ....
       ....
@@ -420,13 +420,13 @@ defmodule HyftarAoc.Solutions.Y26.Day09Test do
       ....
       """)
 
-    [region] = Solution.undecided_regions(domains)
+    [region] = Solution.undecided_regions(candidates)
 
     fills =
-      domains
-      |> Solution.region_solutions(region)
-      |> Enum.map(&board(Map.merge(domains, &1)))
+      candidates
+      |> Solution.region_fills(region)
+      |> Enum.map(&board(Map.merge(candidates, &1)))
 
-    %{four_by_four: domains, four_by_four_fills: fills}
+    %{four_by_four: candidates, four_by_four_fills: fills}
   end
 end
